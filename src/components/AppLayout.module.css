@@ -15,6 +15,24 @@
   z-index: 100;
 }
 
+.sidebarCollapsed {
+  width: 72px;
+}
+
+.sidebarCollapsed .logoText span,
+.sidebarCollapsed .navText {
+  display: none;
+}
+
+.sidebarResizeHandle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+}
+
 .logo {
   padding: 1.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -85,6 +103,10 @@
   flex-direction: column;
 }
 
+.mainCollapsed {
+  margin-left: 72px;
+}
+
 .header {
   height: var(--header-height);
   background: white;
@@ -130,6 +152,27 @@
 .content {
   flex: 1;
   padding: 2rem;
+}
+
+.sidebarToggle {
+  margin-left: auto;
+  margin-top: 0.5rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sidebarToggle:hover {
+  background: rgba(30, 64, 175, 0.9);
+  color: white;
 }
 
 @media (max-width: 768px) {

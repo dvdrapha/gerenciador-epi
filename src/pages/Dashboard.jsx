@@ -12,10 +12,18 @@ export const Dashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        // Buscar total de EPIs
+        // Buscar EPIs cadastrados
         const episRes = await fetch('/api/epis');
         const episData = await episRes.json();
         
+        // Total de unidades de EPIs (soma quantidade_total)
+        const totalEpisUnidades = Array.isArray(episData)
+          ? episData.reduce((sum, epi) => {
+              const qtd = parseInt(epi.quantidade_total, 10);
+              return sum + (Number.isNaN(qtd) ? 0 : qtd);
+            }, 0)
+          : 0;
+
         // Buscar EPIs em uso
         const episUsoRes = await fetch('/api/epis-uso');
         const episUsoData = await episUsoRes.json();
@@ -26,7 +34,7 @@ export const Dashboard = () => {
         const funcData = await funcRes.json();
 
         setStats({
-          totalEpis: episData.length,
+          totalEpis: totalEpisUnidades,
           episEmUso: episEmUso,
           totalFuncionarios: funcData.length
         });
